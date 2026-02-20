@@ -69,6 +69,10 @@ const COPY = {
     ro: "Mirador uneste atmosfera rooftop cu intimitatea unui lounge rafinat. De la panorama orasului la igloo-urile cozy de iarna si zona indoor sofisticata, fiecare detaliu este gandit pentru experiente romantice, intalniri speciale si nopti cu muzica live.",
     en: "Mirador blends rooftop energy with the intimacy of a refined lounge. From city skyline views to cozy winter igloos and a sophisticated indoor area, every detail is crafted for romantic evenings, special moments, and live music nights.",
   },
+  aboutList: {
+    ro: "Vederi panoramice, cocktailuri premium, vibe elegant in fiecare sezon.",
+    en: "Panoramic skyline views, premium cocktails, and elegant vibes in every season.",
+  },
   experiencesEyebrow: { ro: "Signature Experiences", en: "Signature Experiences" },
   experiencesTitle: {
     ro: "Experiente create pentru invitati care cauta mai mult decat o iesire.",
@@ -95,10 +99,6 @@ const COPY = {
   reservationTitle: {
     ro: "Rezerva o seara premium la Mirador Rooftop Bar.",
     en: "Reserve a premium evening at Mirador Rooftop Bar.",
-  },
-  reservationSubtitle: {
-    ro: "Formular demo UI. Confirmarea finala se va face telefonic.",
-    en: "UI demo form. Final confirmation will be made by phone.",
   },
   contactEyebrow: { ro: "Locatie & Contact", en: "Location & Contact" },
   contactTitle: {
@@ -327,12 +327,12 @@ const INPUTS = {
 } as const;
 
 const CONTACT = {
-  address: "Strada Constantin Mille 18, 030167 Bucuresti",
-  phone: "0749380380",
+  address: "Strada Smardan 14, Centrul Vechi, Bucuresti",
+  phone: "+40 721 000 777",
   instagram: "@mirador.rooftop",
   schedule: {
-    ro: "Luni: Inchis\nMarti: Inchis\nMiercuri: 18:00 - 02:00\nJoi: 18:00 - 02:00\nVineri: 18:00 - 02:00\nSambata: 18:00 - 02:00\nDuminica: 18:00 - 02:00",
-    en: "Monday: Closed\nTuesday: Closed\nWednesday: 18:00 - 02:00\nThursday: 18:00 - 02:00\nFriday: 18:00 - 02:00\nSaturday: 18:00 - 02:00\nSunday: 18:00 - 02:00",
+    ro: "Luni - Joi: 17:00 - 01:00 | Vineri - Duminica: 16:00 - 03:00",
+    en: "Mon - Thu: 17:00 - 01:00 | Fri - Sun: 16:00 - 03:00",
   },
 };
 
@@ -628,6 +628,10 @@ export function MiradorLuxuryDemo() {
                 <p className="mt-4 text-sm leading-relaxed text-ivory/78 sm:text-lg">
                   {COPY.aboutCopy[locale]}
                 </p>
+                <div className="mt-5 flex items-start gap-3 rounded-2xl border border-gold/20 bg-charcoal/65 p-4 sm:mt-6 sm:p-5">
+                  <span className="mt-1 h-2 w-2 rounded-full bg-gold" />
+                  <p className="text-sm text-ivory/85 sm:text-base">{COPY.aboutList[locale]}</p>
+                </div>
               </Reveal>
 
               <Reveal delay={0.14}>
@@ -870,7 +874,6 @@ export function MiradorLuxuryDemo() {
             <SectionHeader
               eyebrow={COPY.reservationEyebrow[locale]}
               title={COPY.reservationTitle[locale]}
-              subtitle={COPY.reservationSubtitle[locale]}
             />
 
             <Reveal>
@@ -1006,9 +1009,7 @@ export function MiradorLuxuryDemo() {
                     <p className="mt-6 text-xs uppercase tracking-[0.32em] text-gold-soft">
                       {locale === "ro" ? "Program" : "Opening hours"}
                     </p>
-                    <p className="mt-2 whitespace-pre-line text-base text-ivory/82">
-                      {CONTACT.schedule[locale]}
-                    </p>
+                    <p className="mt-2 text-base text-ivory/82">{CONTACT.schedule[locale]}</p>
                   </address>
                 </div>
               </Reveal>
@@ -1024,35 +1025,16 @@ export function MiradorLuxuryDemo() {
                 </p>
               </div>
               <div className="flex items-center gap-3">
-                <a
-                  href="https://www.instagram.com/mirador.rooftop"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="grid h-10 w-10 place-content-center rounded-full border border-gold/20 text-gold-soft transition-all duration-500 hover:border-gold hover:text-gold"
-                  aria-label="Mirador Instagram"
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden>
-                    <path d="M7.25 2h9.5A5.25 5.25 0 0 1 22 7.25v9.5A5.25 5.25 0 0 1 16.75 22h-9.5A5.25 5.25 0 0 1 2 16.75v-9.5A5.25 5.25 0 0 1 7.25 2Zm0 1.5A3.75 3.75 0 0 0 3.5 7.25v9.5a3.75 3.75 0 0 0 3.75 3.75h9.5a3.75 3.75 0 0 0 3.75-3.75v-9.5a3.75 3.75 0 0 0-3.75-3.75h-9.5Zm10.25 2.75a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
-                  </svg>
-                </a>
-                <a
-                  href="#"
-                  className="grid h-10 w-10 place-content-center rounded-full border border-gold/20 text-gold-soft transition-all duration-500 hover:border-gold hover:text-gold"
-                  aria-label="Mirador Facebook"
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden>
-                    <path d="M13.5 22v-8h2.8l.42-3.2h-3.22V8.77c0-.93.26-1.57 1.6-1.57h1.71V4.34c-.3-.04-1.33-.12-2.52-.12-2.5 0-4.2 1.52-4.2 4.3v2.28H8v3.2h2.6v8h2.9Z" />
-                  </svg>
-                </a>
-                <a
-                  href="#"
-                  className="grid h-10 w-10 place-content-center rounded-full border border-gold/20 text-gold-soft transition-all duration-500 hover:border-gold hover:text-gold"
-                  aria-label="Mirador TikTok"
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden>
-                    <path d="M14.6 3h2.63c.2 1.57 1.12 2.93 2.54 3.68v2.72a6.8 6.8 0 0 1-2.48-.48v5.63a5.56 5.56 0 1 1-5.56-5.56c.26 0 .52.02.77.06v2.8a2.85 2.85 0 0 0-.77-.11 2.81 2.81 0 1 0 2.87 2.8V3Z" />
-                  </svg>
-                </a>
+                {["IG", "FB", "TT"].map((icon) => (
+                  <a
+                    key={icon}
+                    href="#"
+                    className="grid h-10 w-10 place-content-center rounded-full border border-gold/20 text-xs text-gold-soft transition-all duration-500 hover:border-gold hover:text-gold"
+                    aria-label={`Mirador ${icon}`}
+                  >
+                    {icon}
+                  </a>
+                ))}
               </div>
             </div>
           </footer>
